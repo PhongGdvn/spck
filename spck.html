@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Báo Tết Việt</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial;
+        background: #f3f3f3;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: linear-gradient(135deg, #a00000, #ffcc00);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        animation: drop 1s ease;
+      }
+      @keyframes drop {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== LOGIN ===== */
+      #auth {
+        width: 340px;
+        background: white;
+        padding: 25px;
+        margin: 90px auto;
+        border-radius: 18px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        animation: fade 1.2s;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #a00000;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #7a0000;
+        transform: scale(1.03);
+      }
+
+      /* ===== HOME ===== */
+      #home {
+        display: none;
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+        animation: fade 1s;
+      }
+
+      /* ===== GRID ===== */
+      .news {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+      }
+
+      /* ===== CARD ===== */
+      .card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        transition: 0.5s;
+        animation: up 0.8s ease;
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card:hover {
+        transform: translateY(-12px) scale(1.03);
+      }
+
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card h3 {
+        margin: 15px;
+        color: #a00000;
+      }
+      .card p {
+        margin: 0 15px 15px;
+        color: #444;
+      }
+
+      /* ===== MODAL ĐỌC BÀI ===== */
+      #modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        overflow: auto;
+      }
+      .modal-content {
+        background: white;
+        max-width: 750px;
+        margin: 60px auto;
+        padding: 30px;
+        border-radius: 20px;
+        animation: zoom 0.6s ease;
+      }
+      @keyframes zoom {
+        from {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .modal-content h2 {
+        color: #a00000;
+      }
+      .modal-content p {
+        line-height: 1.8;
+        margin: 12px 0;
+      }
+
+      /* ===== POST ===== */
+      .post {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>🧧 BÁO TẾT VIỆT 🧧</h1>
+      <p>Tết cổ truyền – Gìn giữ giá trị Việt</p>
+    </header>
+
+    <!-- LOGIN -->
+    <div id="auth">
+      <h2>Đăng nhập</h2>
+      <input id="user" placeholder="Tên đăng nhập" />
+      <input id="pass" type="password" placeholder="Mật khẩu" />
+      <button onclick="login()">Đăng nhập</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="home">
+      <button onclick="logout()">Đăng xuất</button>
+
+      <h2>🌸 Bài báo nổi bật</h2>
+      <div class="news" id="news">
+        <!-- BÀI DÀI -->
+        <div class="card" onclick="read(longTitle, longContent)">
+          <img
+            src="https://images.unsplash.com/photo-1545048702-79362596cdc9"
+          />
+          <h3>Không khí Tết tràn ngập khắp phố phường</h3>
+          <p>
+            Những ngày giáp Tết, cả thành phố như khoác lên mình chiếc áo mới…
+          </p>
+        </div>
+      </div>
+
+      <!-- ĐĂNG BÀI -->
+      <div class="post">
+        <h3>📝 Đăng bài báo mới</h3>
+        <input id="title" placeholder="Tiêu đề bài báo" />
+        <textarea
+          id="content"
+          rows="6"
+          placeholder="Nội dung bài báo (viết dài)"
+        ></textarea>
+        <input id="img" placeholder="Link ảnh" />
+        <button onclick="post()">Đăng bài</button>
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" onclick="this.style.display = 'none'">
+      <div class="modal-content">
+        <h2 id="mTitle"></h2>
+        <div id="mContent"></div>
+      </div>
+    </div>
+
+    <script>
+      const longTitle = "Không khí Tết tràn ngập khắp phố phường Việt Nam";
+      const longContent = `
+<p>Những ngày cuối năm, khi mùa xuân đang gõ cửa, khắp các con phố lớn nhỏ trên cả nước đều rực rỡ sắc màu của Tết cổ truyền.</p>
+<p>Cờ hoa, đèn lồng, câu đối đỏ được trang trí khắp nơi, mang đến không khí rộn ràng và ấm áp. Các khu chợ Tết trở nên nhộn nhịp hơn bao giờ hết.</p>
+<p>Người người, nhà nhà tất bật chuẩn bị cho năm mới, từ việc mua sắm, dọn dẹp nhà cửa cho đến gói bánh chưng, bánh tét.</p>
+<p>Tết không chỉ là thời khắc chuyển giao của đất trời mà còn là dịp để con cháu sum họp bên gia đình, tưởng nhớ tổ tiên.</p>
+<p>Trong nhịp sống hiện đại, những giá trị truyền thống ấy vẫn được gìn giữ và lan tỏa, làm nên bản sắc riêng của Tết Việt Nam.</p>
+<p>Mỗi mùa xuân đến là một lần lòng người thêm rộn ràng, thêm yêu quê hương và trân trọng những khoảnh khắc đoàn viên.</p>
+`;
+
+      function login() {
+        if (!user.value || !pass.value) return alert("Nhập đủ thông tin");
+        localStorage.setItem("login", 1);
+        auth.style.display = "none";
+        home.style.display = "block";
+      }
+      function logout() {
+        localStorage.clear();
+        location.reload();
+      }
+      function read(t, c) {
+        modal.style.display = "block";
+        mTitle.innerText = t;
+        mContent.innerHTML = c;
+      }
+      function post() {
+        if (!title.value || !content.value) return;
+        news.innerHTML += `
+    <div class="card" onclick="read('${title.value}','<p>${content.value.replace(/\n/g, "</p><p>")}</p>')">
+        <img src="${img.value || "https://via.placeholder.com/600x300"}">
+        <h3>${title.value}</h3>
+        <p>${content.value.slice(0, 80)}...</p>
+    </div>`;
+        title.value = content.value = img.value = "";
+      }
+      if (localStorage.getItem("login")) {
+        auth.style.display = "none";
+        home.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
